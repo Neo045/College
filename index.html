@@ -1,460 +1,157 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Medical Institute Kazipur</title>
-  <style>
-  
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
-    }
-    header {
-      background-color: #008080;
-      color: white;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    header img {
-      height: 200px;
-      width: 320px;
-      margin-right: 15px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-    nav {
-      background-color: #006666;
-      padding: 10px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
-    }
-    section {
-      padding: 20px;
-    }
-    .principal-card {
-      display: flex;
-      align-items: flex-start;
-      background-color: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .principal-card img {
-      width: 160px;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 10px;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-    }
-    .principal-info {
-      flex: 1;
-    }
-    .principal-info h3 {
-      margin-top: 0;
-      color: #008080;
-    }
-    @media (max-width: 600px) {
-      nav a {
-        display: block;
-        margin: 10px 0;
-      }
-      header {
-        flex-direction: column;
-      }
-      header img {
-        margin: 0 0 10px 0;
-      }
-      .principal-card {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-      .principal-card img {
-        width: 55%;
-        height: auto;
-      }
-    }
-    /* Slideshow */
-    .slideshow-container {
-      position: relative;
-      max-width: 100%;
-      margin: auto;
-      overflow: hidden;
-      border-radius: 10px;
-    }
-    .mySlides {
-      display: none;
-      animation: fade 1s ease-in-out;
-    }
-    .mySlides img {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-    .prev, .next, .playpause {
-      cursor: pointer;
-      position: absolute;
-      top: 50%;
-      padding: 12px;
-      color: white;
-      font-size: 20px;
-      background-color: rgba(0,0,0,0.5);
-      border-radius: 3px;
-      user-select: none;
-      transform: translateY(-50%);
-    }
-    .next { right: 0; }
-    .prev { left: 0; }
-    .playpause {
-      top: 10px;
-      right: 10px;
-      transform: none;
-    }
-    .dot-container {
-      text-align: center;
-      padding: 10px 0;
-      background: #ddd;
-    }
-    .dot {
-      height: 15px;
-      width: 15px;
-      margin: 0 5px;
-      background-color: #bbb;
-      border-radius: 50%;
-      display: inline-block;
-      cursor: pointer;
-    }
-    .active, .dot:hover {
-      background-color: #717171;
-    }
-    @keyframes fade {
-      from {opacity: .4} 
-      to {opacity: 1}
-    }
-        /* Contact Section */
-    #contact {
-      background-color: #222;
-      padding: 20px 10px;
-      text-align: center;
-      border-radius: 8px;
-      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
-      margin-top: 30px;
-      max-width: 500px;
-      margin: auto;
-    }
-    #contact h2 {
-      font-size: 24px;
-      color: #00b300; /* Hulk Green */
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: bold;
-    }
-    #contact p {
-      font-size: 14px;
-      color: #ddd;
-      margin-bottom: 15px;
-    }
-    .contact-icons {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-    }
-    .contact-icons a {
-      display: inline-block;
-      width: 50px;
-      height: 50px;
-      background-color: #00b300; /* Hulk Green */
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-      transition: all 0.3s ease;
-    }
-    .contact-icons a:hover {
-      background-color: #009900; /* Darker Hulk Green */
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    }
-    .contact-icons img {
-      width: 28px;
-      height: 28px;
-      transition: transform 0.3s ease;
-    }
-    .contact-icons a:hover img {
-      transform: scale(1.2);
-    }
-    @media (max-width: 600px) {
-      .contact-icons {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-    }
-    /* Footer Section */
-footer {
-  background: linear-gradient(145deg, #2e3a47, #1a1f27); /* Dark blue metallic color */
-  color: white;
-  padding: 10px 20px;
-  text-align: center;
-  position: relative;
-  margin-top: 50px;
-  border-top: 2px solid #8a8a8a; /* Light silver border like Thor's armor */
-  box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
-  opacity: 0;
-  animation: fadeIn 1.5s forwards; /* Animation for footer */
-  font-family: 'Arial', sans-serif;
-}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071f2b">
+<meta name="description" content="Government Medical Institute Kazipur — Medical Assistant Training Course, Kazipur, Sirajganj.">
+<title>Government Medical Institute Kazipur | Excellence in Healthcare Education</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Government Medical Institute Kazipur","address":{"@type":"PostalAddress","addressLocality":"Kazipur","addressRegion":"Sirajganj","addressCountry":"BD"},"description":"Healthcare education institute offering the Medical Assistant Training Course (MATS).","sameAs":["https://www.facebook.com/share/1APiJeyPFZ/"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#102d39;--deep:#071f2b;--deep2:#0b3441;--teal:#087f78;--mint:#9fe4d6;--gold:#c7a66a;--paper:#f7faf9;--muted:#647982;--line:#e3ece9;--white:#fff;--shadow:0 24px 70px #082d3a18}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}img{display:block;max-width:100%}.container{width:min(1190px,calc(100% - 48px));margin:auto}
+.announce{background:#041721;color:#b8cbd0;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.announce .container{min-height:34px;display:flex;justify-content:space-between;align-items:center;gap:15px}.announce strong{color:#fff;font-weight:700}
+header{height:86px;position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(18px);border-bottom:1px solid #102d390d}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}.identity{display:flex;align-items:center;gap:13px}.crest{height:49px;width:49px;border:1px solid #d7e5e1;border-radius:15px;background:linear-gradient(145deg,#0b3441,#071f2b);display:grid;place-items:center;color:#a4e8d9;font:800 17px Manrope;box-shadow:0 8px 20px #092b3a22}.identity b{font:800 13px Manrope;letter-spacing:-.02em;display:block;color:var(--deep)}.identity small{display:block;color:#73858a;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}.links{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:700;color:#50666d}.links a{transition:.2s}.links a:hover{color:var(--teal)}.links .contact-link{background:var(--deep);color:white;padding:13px 18px;border-radius:7px}.links .contact-link:hover{background:var(--teal);color:#fff}.menu{display:none;background:#e9f5f1;border:0;border-radius:8px;padding:10px 13px;color:var(--deep);font-size:19px}
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden;isolation:isolate}.hero:before{content:"";position:absolute;z-index:-1;width:720px;height:720px;border:1px solid #b4e5d51b;border-radius:50%;right:-245px;top:-375px;box-shadow:0 0 0 80px #b4e5d50b,0 0 0 160px #b4e5d507}.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 12% 85%,#0d625b55,transparent 45%)}.hero-grid{min-height:600px;padding:76px 0 84px;display:grid;grid-template-columns:1fr .94fr;gap:66px;align-items:center}.overline{display:flex;align-items:center;gap:12px;color:var(--mint);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}.overline:before{content:"";width:30px;height:1px;background:var(--gold)}h1{font:800 clamp(43px,5.3vw,69px)/1.07 Manrope;letter-spacing:-.06em;margin:24px 0 23px;max-width:650px}h1 span{color:var(--mint)}.hero-copy>p{max-width:510px;color:#c0d0d3;font-size:14px;line-height:1.95;margin:0 0 32px}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 20px;border-radius:7px;font-size:11px;font-weight:700;transition:.25s}.btn-main{background:var(--mint);color:var(--deep)}.btn-main:hover{background:#fff;transform:translateY(-3px)}.btn-line{border:1px solid #ffffff45;color:#fff}.btn-line:hover{background:#ffffff12}.hero-media{position:relative;padding:0 0 26px 24px}.hero-img{height:420px;width:100%;object-fit:cover;border-radius:6px 6px 76px 6px;box-shadow:0 35px 80px #0006}.hero-outline{position:absolute;inset:14px -14px 11px 39px;border:1px solid #9fe4d66e;border-radius:6px 6px 76px 6px;pointer-events:none}.image-caption{position:absolute;bottom:0;left:0;background:#fff;color:var(--deep);display:flex;gap:13px;align-items:center;padding:15px 19px;border-radius:8px;box-shadow:var(--shadow)}.cross{width:39px;height:39px;border-radius:10px;background:#e6f5f0;display:grid;place-items:center;color:var(--teal);font-size:20px}.image-caption b{font:800 12px Manrope;display:block}.image-caption small{font-size:9px;color:#71858a;letter-spacing:.08em}
+.trustbar{background:#fff;border-bottom:1px solid var(--line)}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr)}.trust-item{padding:25px 28px;display:flex;align-items:center;gap:15px;border-right:1px solid var(--line)}.trust-item:last-child{border:0}.trust-icon{width:43px;height:43px;flex:0 0 43px;border-radius:12px;background:#e8f5f1;color:var(--teal);display:grid;place-items:center;font-size:19px}.trust-item b{font:800 13px Manrope;display:block;color:var(--deep)}.trust-item small{font-size:10px;color:#788b90}
+.section{padding:100px 0}.section-tag{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:800}.section-title{font:800 clamp(30px,3.7vw,44px)/1.16 Manrope;letter-spacing:-.05em;color:var(--deep);margin:13px 0 15px}.section-lead{font-size:13px;color:var(--muted);line-height:1.9;max-width:620px}.about-grid{display:grid;grid-template-columns:.91fr 1.09fr;gap:83px;align-items:center}.about-image-wrap{position:relative;padding:0 22px 22px 0}.about-image{width:100%;height:440px;object-fit:cover;border-radius:5px 5px 66px 5px;box-shadow:var(--shadow)}.image-accent{position:absolute;right:0;bottom:0;width:66%;height:65%;border:1px solid #9ccfc2;z-index:-1;border-radius:5px 5px 65px 5px}.established{position:absolute;right:-12px;top:28px;background:var(--deep);color:#fff;padding:17px 20px;border-radius:7px;box-shadow:var(--shadow)}.established b{font:800 24px Manrope;display:block;color:var(--mint)}.established small{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#c4d7d7}.about-copy .section-lead{margin-bottom:23px}.about-copy p{font-size:13px;line-height:1.95;color:var(--muted);margin:0 0 14px}.mission{margin-top:24px;padding:18px 20px;background:#eaf5f1;border-left:3px solid var(--teal);border-radius:0 7px 7px 0;color:var(--deep);font:700 12px/1.8 Manrope}
+.academics{background:#edf5f2;position:relative;overflow:hidden}.academics:before{content:"";position:absolute;right:-120px;top:-180px;width:440px;height:440px;border:1px solid #0a5a5110;border-radius:50%;box-shadow:0 0 0 55px #0a5a5107,0 0 0 110px #0a5a5104}.academic-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:39px;position:relative}.academic-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;position:relative}.academic-card{background:#fff;border:1px solid #e2ece8;border-radius:10px;padding:26px;display:flex;gap:17px;transition:.25s}.academic-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c4e3d9}.academic-icon{width:47px;height:47px;flex:0 0 47px;background:var(--deep);border-radius:12px;display:grid;place-items:center;color:var(--mint);font-size:20px}.academic-card h3{font:800 14px Manrope;color:var(--deep);margin:1px 0 8px}.academic-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.duration-card{grid-column:1/-1;background:var(--deep);color:#fff;border-radius:10px;padding:27px 31px;display:flex;align-items:center;justify-content:space-between;gap:20px}.duration-card small{font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:var(--mint)}.duration-card h3{font:800 18px Manrope;margin:6px 0 0}.duration-number{font:800 clamp(27px,4vw,40px) Manrope;color:var(--mint);white-space:nowrap;letter-spacing:-.04em}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}.gallery-grid{display:grid;grid-template-columns:1.18fr .82fr .82fr;grid-template-rows:210px 210px;gap:13px}.gallery-item{position:relative;overflow:hidden;border-radius:7px;background:#dce9e5}.gallery-item:first-child{grid-row:span 2}.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gallery-item:hover img{transform:scale(1.055)}.gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#061f2bd9)}.gallery-label{position:absolute;z-index:2;bottom:15px;left:16px;color:white;font:700 11px Manrope;letter-spacing:.04em}
+.leadership{background:var(--deep);color:#fff;position:relative;overflow:hidden}.leadership:after{content:"";position:absolute;right:-150px;bottom:-310px;width:570px;height:570px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff04}.leader-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:75px;align-items:center;position:relative;z-index:1}.principal-photo{width:100%;height:390px;object-fit:cover;object-position:top;border-radius:6px 6px 65px 6px;border:1px solid #ffffff30;box-shadow:0 25px 65px #0005}.leader-copy .section-tag{color:var(--mint)}.leader-copy .section-title{color:#fff}.leader-copy p{font-size:13px;color:#bdcdd0;line-height:1.95;max-width:570px}.leader-name{display:inline-flex;align-items:center;gap:10px;border:1px solid #ffffff3b;border-radius:6px;padding:12px 15px;margin-top:16px;color:var(--mint);font-size:11px;font-weight:700}.leader-name:before{content:"";height:6px;width:6px;border-radius:50%;background:var(--gold)}
+.contact{padding:85px 0}.contact-panel{background:#e7f3ef;border:1px solid #d9eae4;border-radius:13px;padding:42px 45px;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;overflow:hidden}.contact-panel:after{content:"✚";position:absolute;right:34%;font-size:160px;line-height:1;color:#0b65580a;pointer-events:none}.contact-panel h2{font:800 29px Manrope;letter-spacing:-.04em;color:var(--deep);margin:8px 0}.contact-panel p{font-size:12px;color:var(--muted);margin:0}.contact-actions{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}.contact-actions a{background:var(--deep);color:#fff;padding:13px 16px;border-radius:6px;font-size:10px;font-weight:700;transition:.2s}.contact-actions a:hover{background:var(--teal);transform:translateY(-2px)}
+footer{background:#041a24;color:#afc3c8;padding:48px 0 20px}.footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:35px;padding-bottom:30px;border-bottom:1px solid #ffffff1b}.footer-title{font:800 15px Manrope;color:#fff}.footer-main p{max-width:430px;font-size:11px;line-height:1.8;color:#8ea8ae}.socials{display:flex;gap:9px}.socials a{width:37px;height:37px;border:1px solid #ffffff32;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;transition:.2s}.socials a:hover{background:var(--teal);border-color:var(--teal)}.footer-bottom{padding-top:18px;display:flex;justify-content:space-between;gap:15px;font-size:9px;color:#78949b}.footer-bottom strong{color:#e2eceb}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.hero-grid{gap:35px}.about-grid{gap:48px}.leader-grid{gap:40px}.links{gap:17px}}
+@media(max-width:680px){.container{width:calc(100% - 34px)}.announce .container{justify-content:center;font-size:8px}.announce .container span:last-child{display:none}header{height:72px}.crest{width:42px;height:42px}.identity b{font-size:11px}.identity small{font-size:8px}.menu{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;padding:15px 22px 22px;background:#fff;box-shadow:0 18px 25px #071f2b1c;flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:12px 0;border-bottom:1px solid var(--line)}.links .contact-link{text-align:center;margin-top:10px;padding:13px}.hero-grid{grid-template-columns:1fr;min-height:auto;padding:58px 0 68px;gap:36px}.hero h1{font-size:45px}.hero-copy>p{font-size:12px}.hero-img{height:275px}.trust-grid{grid-template-columns:1fr}.trust-item{padding:15px 17px;border-right:0;border-bottom:1px solid var(--line)}.section{padding:68px 0}.about-grid,.leader-grid{grid-template-columns:1fr;gap:35px}.about-image{height:310px}.about-image-wrap{max-width:500px}.established{right:0}.academic-head,.gallery-head{display:block}.academic-grid{grid-template-columns:1fr}.duration-card{grid-column:auto;align-items:flex-start;flex-direction:column}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 135px 135px}.gallery-item:first-child{grid-row:span 2}.gallery-item:last-child{grid-column:span 2}.principal-photo{height:330px;max-width:350px}.contact{padding:58px 0}.contact-panel{padding:28px 24px;display:block}.contact-panel h2{font-size:25px}.contact-actions{margin-top:22px}.footer-main,.footer-bottom{flex-direction:column}.footer-main{gap:18px}.footer-bottom{gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 
-.footer-content {
-  max-width: 800px;
-  margin: 0 auto;
-}
+/* Experience, accessibility and interaction enhancements */
+.skip-link{position:fixed;top:-60px;left:14px;z-index:1000;background:#fff;color:var(--deep);padding:11px 15px;border-radius:7px;box-shadow:var(--shadow);font-weight:700;font-size:12px}.skip-link:focus{top:12px}
+.reading-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mint);z-index:100;box-shadow:0 0 12px #9fe4d688}
+:focus-visible{outline:3px solid #0b8f88;outline-offset:4px}
+.faq-section{background:#fff}.faq-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:75px;align-items:start}.faq-contact{display:inline-flex;margin-top:22px;padding:12px 16px;background:var(--deep);color:#fff;border-radius:6px;font-size:11px;font-weight:700}.faq-contact:hover{background:var(--teal)}
+.faq-list{border-top:1px solid var(--line)}.faq-item{border-bottom:1px solid var(--line);padding:0 3px}.faq-item summary{list-style:none;cursor:pointer;padding:20px 30px 20px 0;position:relative;color:var(--deep);font:700 13px Manrope}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:"+";position:absolute;right:4px;top:17px;color:var(--teal);font:500 23px Manrope;transition:transform .2s}.faq-item[open] summary:after{content:"−"}.faq-item p{margin:0;padding:0 25px 20px 0;color:var(--muted);font-size:12px;line-height:1.8}
+.gallery-item{cursor:zoom-in}.lightbox{position:fixed;inset:0;background:#03141deF;z-index:200;display:none;align-items:center;justify-content:center;padding:25px}.lightbox.open{display:flex}.lightbox img{max-width:min(100%,1100px);max-height:82vh;object-fit:contain;border-radius:7px;box-shadow:0 25px 80px #0008}.lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;border:1px solid #ffffff55;background:#ffffff16;color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:23px;cursor:pointer}.lightbox-close{top:22px;right:22px}.lightbox-prev{left:22px;top:50%}.lightbox-next{right:22px;top:50%}.lightbox-caption{position:absolute;bottom:18px;color:#e4eeee;font-size:11px;letter-spacing:.08em}
+.back-top{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border:0;border-radius:50%;background:var(--deep);color:#fff;font-size:19px;box-shadow:0 8px 24px #071f2b38;z-index:40;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;cursor:pointer}.back-top.show{opacity:1;pointer-events:auto;transform:none}.back-top:hover{background:var(--teal)}
+@media(max-width:680px){.faq-layout{grid-template-columns:1fr;gap:28px}.lightbox-prev{left:8px}.lightbox-next{right:8px}.lightbox-close{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
-.footer-content p {
-  margin-top: 5px;
-  font-size: 12px;
-  color: #d1d1d1;
-}
 
-.developer-name {
-  font-size: 12px;
-  color: #f1c800; /* Gold for developer's name */
-  margin-top: 5px;
-  opacity: 0;
-  animation: fadeIn 2s 0.5s forwards; /* Delay for developer name */
-}
+/* Institutional information modules — ready for verified updates */
+.info-section{background:#fff}.module-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}.module-heading .section-lead{max-width:540px}.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.module-card{background:#f7faf9;border:1px solid var(--line);border-radius:10px;padding:25px;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}.module-icon{width:43px;height:43px;display:grid;place-items:center;background:#e5f3ee;color:var(--teal);border-radius:11px;font-size:20px;margin-bottom:18px}.module-card h3{font:800 14px Manrope;color:var(--deep);margin:0 0 9px}.module-card p{font-size:11px;line-height:1.85;color:var(--muted);margin:0}.module-link{margin-top:auto;padding-top:18px;color:var(--teal);font-size:10px;font-weight:800}.status-note{display:inline-flex;align-items:center;gap:7px;border:1px solid #e5e9df;background:#fffdf5;color:#7c6b43;padding:8px 11px;border-radius:5px;font-size:9px;font-weight:700;letter-spacing:.04em}.status-note:before{content:"";width:6px;height:6px;background:#c7a66a;border-radius:50%}.notice-board{background:var(--deep);color:#fff;border-radius:12px;padding:28px 30px}.notice-board h3{font:800 17px Manrope;margin:0 0 7px}.notice-board>p{font-size:11px;line-height:1.8;color:#b8cbd0;margin:0}.notice-empty{margin-top:22px;padding:19px;border:1px dashed #ffffff42;border-radius:7px;color:#c5d5d6;font-size:11px;line-height:1.8}.notice-empty b{display:block;color:var(--mint);font:800 12px Manrope;margin-bottom:5px}.notice-live-list{display:grid;gap:12px;margin-top:22px}.public-notice{background:#fff;color:var(--deep);border-radius:8px;padding:18px 19px;border:1px solid #e3ece9}.public-notice h4{font:800 13px Manrope;margin:0 0 7px}.public-notice p{font-size:11px;line-height:1.8;color:#5e7379;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.public-notice-meta{font-size:9px;color:#829397;margin-top:10px;display:flex;gap:9px;flex-wrap:wrap}.public-notice a{display:inline-flex;margin-top:11px;color:var(--teal);font-size:10px;font-weight:800}.notice-board .notice-loading{color:#c5d5d6;font-size:11px;padding:18px 0}.admin-access{font-size:9px;color:#8ca0a3;border-bottom:1px solid #ffffff22;padding-bottom:3px}.admission-panel{background:#eaf5f1;border:1px solid #dcece6;border-radius:12px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px}.admission-panel h3{font:800 20px Manrope;color:var(--deep);margin:7px 0 9px}.admission-panel p{max-width:650px;font-size:11px;line-height:1.85;color:var(--muted);margin:0}.admission-actions{display:flex;gap:9px;flex-wrap:wrap;flex-shrink:0}.admission-actions a{background:var(--deep);color:white;padding:13px 16px;border-radius:6px;font-size:10px;font-weight:800}.admission-actions a.secondary{background:white;color:var(--deep);border:1px solid #d6e6df}.faculty-feature{display:grid;grid-template-columns:86px 1fr;gap:19px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}.faculty-feature img{width:86px;height:100px;object-fit:cover;object-position:top;border-radius:6px}.faculty-feature h3{font:800 14px Manrope;color:var(--deep);margin:0 0 5px}.faculty-feature p{font-size:10px;color:var(--muted);line-height:1.7;margin:0}.resource-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.resource-item{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--line);border-radius:8px;background:#fff}.resource-item>span:first-child{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:#eaf5f1;border-radius:9px;color:var(--teal);font-size:17px}.resource-item b{display:block;font:800 11px Manrope;color:var(--deep)}.resource-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.resource-item a{margin-left:auto;color:var(--teal);font-size:10px;font-weight:800}.calendar-placeholder{border:1px solid var(--line);border-radius:10px;background:#fff;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.calendar-placeholder h3{font:800 15px Manrope;color:var(--deep);margin:0 0 7px}.calendar-placeholder p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}.calendar-symbol{font-size:34px;color:#9bcfc1}
+@media(max-width:680px){.module-heading{display:block}.module-grid{grid-template-columns:1fr}.admission-panel{display:block;padding:23px}.admission-actions{margin-top:18px}.resource-list{grid-template-columns:1fr}.calendar-placeholder{align-items:flex-start}.notice-board{padding:23px}}
 
-.social-links {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 5px;
-  opacity: 0;
-  animation: slideUp 1.5s 0.5s forwards; /* Animation for social icons */
-}
-
-.social-links a {
-  display: inline-block;
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(145deg, #c0c0c0, #8a8a8a); /* Metallic silver */
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-}
-
-.social-links a:hover {
-  background: linear-gradient(145deg, #8a8a8a, #c0c0c0); /* Reverse silver gradient on hover */
-  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-}
-
-.social-links img {
-  width: 20px;
-  height: 20px;
-  transition: transform 0.3s ease;
-}
-
-.social-links a:hover img {
-  transform: scale(1.2); /* Enlarges the icon on hover */
-}
-
-/* Thor's Lightning Glow Animation */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes lightningEffect {
-  0% { text-shadow: 0 0 5px #ffffff, 0 0 15px #ffffff, 0 0 25px #ffcc00; }
-  50% { text-shadow: 0 0 10px #ffffff, 0 0 25px #ffffff, 0 0 50px #ffcc00; }
-  100% { text-shadow: 0 0 5px #ffffff, 0 0 15px #ffffff, 0 0 25px #ffcc00; }
-}
-
-.social-links a {
-  animation: lightningEffect 3s infinite alternate;
-}
-
-/* Responsive Design for Mobile */
-@media (max-width: 600px) {
-  .social-links {
-    flex-direction: row;
-    gap: 10px;
-  }
-}
-  </style>
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a><div class="reading-progress" aria-hidden="true"></div>
+<div class="announce"><div class="container"><span><strong>GOVT. MEDICAL INSTITUTE KAZIPUR</strong> &nbsp; / &nbsp; KAZIPUR, SIRAJGANJ, BANGLADESH</span><span>Healthcare education · Knowledge · Compassion</span></div></div>
+<header><div class="container nav">
+<a class="identity" href="#main-content"><span class="crest">GM</span><span><b>Medical Institute Kazipur</b><small>Healthcare Education</small></span></a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#course">Academics</a><a href="#notices">Notices</a><a href="#admission">Admission</a><a href="#gallery">Campus</a><a href="#principal">Leadership</a><a class="contact-link" href="#contact">Contact ↗</a></nav>
+</div></header>
+<main id="main-content">
+<section class="hero"><div class="container hero-grid">
+<div class="hero-copy reveal"><div class="overline">A commitment to better healthcare</div><h1>Knowledge to heal.<br><span>Skills to serve.</span></h1><p>Preparing the next generation of skilled and compassionate healthcare professionals through focused academic learning and practical clinical training.</p><div class="actions"><a class="btn btn-main" href="#course">Explore our programme <span>↗</span></a><a class="btn btn-line" href="#about">Discover the institute</a></div></div>
+<div class="hero-media reveal"><img class="hero-img" src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Medical Institute Kazipur"><div class="hero-outline"></div><div class="image-caption"><span class="cross">✚</span><span><b>Medical Assistant Training</b><small>LEARN · PRACTISE · MAKE A DIFFERENCE</small></span></div></div>
+</div></section>
+<div class="trustbar"><div class="container trust-grid">
+<div class="trust-item"><span class="trust-icon">⌂</span><span><b>Established in 2017</b><small>Healthcare education institute</small></span></div>
+<div class="trust-item"><span class="trust-icon">▤</span><span><b>4-year programme</b><small>Medical Assistant Training Course</small></span></div>
+<div class="trust-item"><span class="trust-icon">✚</span><span><b>6-month internship</b><small>Practical clinical training</small></span></div>
+</div></div>
+<section class="section" id="about"><div class="container about-grid">
+<div class="about-image-wrap reveal"><img class="about-image" src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Medical Institute Kazipur campus"><div class="image-accent"></div><div class="established"><b>2017</b><small>Established</small></div></div>
+<div class="about-copy reveal"><span class="section-tag">About the institute</span><h2 class="section-title">Education with a purpose. Care with compassion.</h2><p class="section-lead">Govt. Medical Institute Kazipur is a well-known healthcare education center situated in Kazipur, Sirajganj.</p>
+<p>Since its establishment in 2017, the institute has been committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p>
+<p>The institute currently offers the Medical Assistant Training Course (MATS), designed to provide students with both theoretical knowledge and practical skills necessary to succeed in the medical field. Our experienced faculty members and well-structured academic programs ensure quality education and hands-on clinical training for every student.</p>
+<p>One of the highlights of Govt. Medical Institute Kazipur is its friendly and supportive campus environment.</p>
+<div class="mission">Our mission is to build responsible, capable, and caring healthcare providers who will contribute to a healthier, better society.</div></div>
+</div></section>
+<section class="section academics" id="course"><div class="container">
+<div class="academic-head"><div><span class="section-tag">Academic programme</span><h2 class="section-title">A pathway into healthcare.</h2><p class="section-lead">Explore the Medical Assistant Training Course offered by the institute.</p></div></div>
+<div class="academic-grid">
+<article class="academic-card reveal"><span class="academic-icon">✚</span><div><h3>Medical Assistant Training Course</h3><p>A programme designed to provide students with theoretical knowledge and practical skills for the medical field.</p></div></article>
+<article class="academic-card reveal"><span class="academic-icon">◷</span><div><h3>Clinical internship</h3><p>Hands-on clinical training is an important part of the course experience.</p></div></article>
+<div class="duration-card reveal"><div><small>Course structure</small><h3>Programme duration &amp; internship</h3></div><div class="duration-number">4 Years + 6 Months</div></div>
+</div></div></section>
+<section class="section" id="gallery"><div class="container"><div class="gallery-head"><div><span class="section-tag">Campus &amp; community</span><h2 class="section-title">A closer look at institute life.</h2><p class="section-lead">Moments and views from Government Medical Institute Kazipur.</p></div></div>
+<div class="gallery-grid reveal">
+<div class="gallery-item"><img src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Institute campus"><span class="gallery-label">Our institute</span></div>
+<div class="gallery-item"><img src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" alt="Campus view"><span class="gallery-label">Campus view</span></div>
+<div class="gallery-item"><img src="https://i.postimg.cc/zXQjrsX3/Photo-2.webp" alt="Institute photograph"><span class="gallery-label">Institute moments</span></div>
+<div class="gallery-item"><img src="https://i.postimg.cc/3xDZJtd1/Photo-3.webp" alt="Campus photograph"><span class="gallery-label">Campus life</span></div>
+<div class="gallery-item"><img src="https://i.postimg.cc/bvtVWzxz/FB-IMG-1746127682233.jpg" alt="Institute activity"><span class="gallery-label">Learning environment</span></div>
+<div class="gallery-item"><img src="https://i.postimg.cc/Jn367PYv/FB-IMG-1746127673865.jpg" alt="Institute campus"><span class="gallery-label">Our community</span></div>
+<div class="gallery-item"><img src="https://i.postimg.cc/wTMVnqzS/Photo.webp" alt="Institute photograph"><span class="gallery-label">Campus gallery</span></div>
+<div class="gallery-item"><img src="https://i.postimg.cc/MTJ38h51/FB-IMG-1746127718183.jpg" alt="Institute gallery photograph"><span class="gallery-label">Institute moments</span></div>
+</div></div></section>
+<section class="section leadership" id="principal"><div class="container leader-grid">
+<img class="principal-photo reveal" src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee, Principal">
+<div class="leader-copy reveal"><span class="section-tag">Institute leadership</span><h2 class="section-title">Leadership that inspires learning.</h2><p>Strong educational leadership helps create an environment where students can develop their knowledge, strengthen their skills and prepare for meaningful service in healthcare.</p><div class="leader-name">Dr. Amaat Ul Hasin Jhimlee · Principal, Govt. Medical Institute Kazipur</div></div>
+</div></section>
 
-<header>
-  <img src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" alt="Logo">
-  <h1>Medical Institute Kazipur</h1>
-</header>
+<section class="section info-section" id="notices"><div class="container">
+<div class="module-heading"><div><span class="section-tag">Latest updates</span><h2 class="section-title">Notice Board</h2><p class="section-lead">Official announcements and important updates from the institute will be published here.</p></div><span class="status-note">Awaiting official updates</span></div>
+<div class="notice-board reveal"><h3>Institute announcements</h3><p>Verified notices and important updates published by the institute.</p><div id="publicNoticeList" class="notice-live-list"><div class="notice-loading">Loading latest notices…</div></div></div>
+</div></section>
+<section class="section" id="admission"><div class="container">
+<div class="module-heading"><div><span class="section-tag">Start your journey</span><h2 class="section-title">Admission Information</h2><p class="section-lead">Find out how to request the latest admission information for the Medical Assistant Training Course.</p></div></div>
+<div class="admission-panel reveal"><div><span class="section-tag">MATS · Medical Assistant Training Course</span><h3>Interested in joining the programme?</h3><p>Admission circulars, eligibility requirements, application dates, fees and seat information should be confirmed from the institute. Contact the institute directly for the latest verified details.</p></div><div class="admission-actions"><a href="https://wa.me/8801789868416?text=Hello%2C%20please%20share%20the%20latest%20admission%20information%20for%20the%20Medical%20Assistant%20Training%20Course." target="_blank" rel="noopener">Ask about admission ↗</a><a class="secondary" href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook page ↗</a></div></div>
+</div></section>
+<section class="section info-section" id="faculty"><div class="container">
+<div class="module-heading"><div><span class="section-tag">Our people</span><h2 class="section-title">Faculty &amp; Staff</h2><p class="section-lead">Meet the people supporting education and institute life. The directory will be expanded as verified profiles become available.</p></div><span class="status-note">Directory in progress</span></div>
+<div class="faculty-feature reveal"><img src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Dr. Amaat Ul Hasin Jhimlee"><div><h3>Dr. Amaat Ul Hasin Jhimlee</h3><p>Principal · Government Medical Institute Kazipur</p><p style="margin-top:7px">Additional faculty and staff profiles will be added when official details are provided.</p></div></div>
+</div></section>
+<section class="section" id="resources"><div class="container">
+<div class="module-heading"><div><span class="section-tag">Student corner</span><h2 class="section-title">Student Resources</h2><p class="section-lead">Useful starting points for students and prospective applicants.</p></div></div>
+<div class="resource-list"><div class="resource-item"><span>▤</span><div><b>Admission information</b><small>Request current admission details</small></div><a href="https://wa.me/8801789868416?text=Please%20share%20admission%20information." target="_blank" rel="noopener">Enquire ↗</a></div><div class="resource-item"><span>✚</span><div><b>Course information</b><small>Ask about MATS programme details</small></div><a href="https://wa.me/8801789868416?text=Please%20share%20course%20information." target="_blank" rel="noopener">Enquire ↗</a></div><div class="resource-item"><span>▧</span><div><b>Institute notices</b><small>Check the notice board for updates</small></div><a href="#notices">View ↗</a></div><div class="resource-item"><span>☎</span><div><b>Contact directory</b><small>Reach the institute directly</small></div><a href="#contact">Contact ↗</a></div></div>
+</div></section>
+<section class="section info-section" id="calendar"><div class="container">
+<div class="module-heading"><div><span class="section-tag">Plan ahead</span><h2 class="section-title">Academic Calendar</h2><p class="section-lead">Academic dates and schedules will be displayed here when officially announced.</p></div><span class="status-note">Not published yet</span></div>
+<div class="calendar-placeholder reveal"><div><h3>Academic schedule</h3><p>No verified academic calendar has been supplied for publication. Please contact the institute for current class, examination and holiday schedules.</p></div><span class="calendar-symbol">▦</span></div>
+</div></section>
 
-<section id="about">
-  <h2><center>About Us</center></h2>
-  <p><b>Govt. Medical Institute Kazipur is a well-known healthcare education center situated in Kazipur, Sirajganj. Since its establishment in 2017, the institute has been committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</b></p>
-
-<p><b>The institute currently offers the Medical Assistant Training Course (MATS), designed to provide students with both theoretical knowledge and practical skills necessary to succeed in the medical field. Our experienced faculty members and well-structured academic programs ensure quality education and hands-on clinical training for every student.</b></p>
-
-<p><b>One of the highlights of Govt. Medical Institute Kazipur is its friendly and supportive campus environment.</b></p>
-
-<p><b>Our mission is to build responsible, capable, and caring healthcare providers who will contribute to a healthier, better society.</b></p>
-</section>
-
-<section id="course">
-  <h2><center>Course Information</center></h2>
-  <ul>
-    <li><strong>Course Neme:</strong> Medical Assistant Training Course</li>
-    <li><strong>Duration:</strong> 4 Years</li>
-    <li><strong>Internship:</strong> 6 Months</li>
-  </ul>
-</section>
-
-<section id="gallery">
-  <h2><center>Campus Gallery</center></h2>
-  <div class="slideshow-container">
-    <div class="mySlides"><img src="https://i.postimg.cc/mk4GDRFB/IMG-20250501-213354-957.jpg" width="600" height="350"></div>
-    <div class="mySlides"><img src="https://i.postimg.cc/MG2mc1BS/Photo-4.webp" width="600" height="350"></div>
-    <div class="mySlides"><img src="https://i.postimg.cc/zXQjrsX3/Photo-2.webp" width="600" height="350"></div>
-    <div class="mySlides"><img src="https://i.postimg.cc/3xDZJtd1/Photo-3.webp" width="600" height="350"></div>
-    <div class="mySlides"><img src="https://i.postimg.cc/bvtVWzxz/FB-IMG-1746127682233.jpg" width="600" height="350"></div>
-    <div class="mySlides"><img src="https://i.postimg.cc/Jn367PYv/FB-IMG-1746127673865.jpg" width="600" height="350"></div>
-    <div class="mySlides"><img src="https://i.postimg.cc/wTMVnqzS/Photo.webp" width="600" height="350"></div>
-    <div class="mySlides"><img src="https://i.postimg.cc/MTJ38h51/FB-IMG-1746127718183.jpg" width="600" height="350"></div>
-    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-    <a class="next" onclick="plusSlides(1)">&#10095;</a>
-    <div class="playpause" onclick="togglePlay()">❚❚</div>
-  </div>
-  <div class="dot-container">
-    <span class="dot" onclick="currentSlide(1)"></span> 
-    <span class="dot" onclick="currentSlide(2)"></span> 
-    <span class="dot" onclick="currentSlide(3)"></span> 
-  </div>
-</section>
-
-<section id="principal">
-  <div class="principal-card">
-    <img src="https://i.postimg.cc/nrPLXYCY/FB-IMG-1746127663511.jpg" alt="Principal">
-    <div class="principal-info">
-      <h3>Dr. Amaat Ul Hasin Jhimlee</h3>
-      <p><b>Principal, Govt. Medical Institute Kazipur</b></p>
-    </div>
-  </div>
-</section>
-
-  <section id="contact">
-    <h2>Contact Us</h2>
-    <p>Get in touch with us!</p>
-    <div class="contact-icons">
-      <!-- Facebook -->
-      <a href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank">
-        <img src="https://i.postimg.cc/2yNZTHV2/2023-Facebook-icon-svg.png" alt="Facebook">
-      </a>
-      <!-- WhatsApp -->
-      <a href="https://wa.me/+8801789868416" target="_blank">
-        <img src="https://i.postimg.cc/XN9FX0zh/11378621.png" alt="WhatsApp">
-      </a>
-      <!-- Phone Call -->
-      <a href="tel:+8801789868416">
-        <img src="https://i.postimg.cc/JtVqCJMK/Picsart-25-05-02-01-19-17-137.png" alt="Phone Call">
-      </a>
-    </div>
-  </section>
-
-<footer>
-    <div class="footer-content">
-      <p>&copy; 2025 Govt. Medical Institute Kazipur. All rights reserved.</p>
-      <p class="developer-name">Developed By Shihab Rahman</p>
-      <div class="social-links">
-        <a href="https://www.facebook.com/ShihabRahman.056" target="_blank" title="Facebook">
-          <img src="https://i.postimg.cc/2yNZTHV2/2023-Facebook-icon-svg.png" alt="Facebook">
-        </a>
-        <a href="https://www.instagram.com/shihabrahman.056/" target="_blank" title="Instagram">
-          <img src="https://i.postimg.cc/DyPb7dMb/images.jpg" alt="Instagram">
-        </a>
-        <a href="https://twitter.com/ShihabRahman056" target="_blank" title="Twitter">
-          <img src="https://i.postimg.cc/W3ZhCMZz/X-icon-2-svg.png" alt="Twitter">
-        </a>
-        <a href="https://t.me/ShihabRahman04" target="_blank" title="Telegram">
-          <img src="https://i.postimg.cc/2yBwtTRV/Picsart-25-05-02-01-19-55-701.png" alt="Telegram">
-        </a>
-      </div>
-    </div>
-  </footer>
-
+<section class="section faq-section" id="faq"><div class="container faq-layout">
+<div><span class="section-tag">Helpful information</span><h2 class="section-title">Questions, answered.</h2><p class="section-lead">A few quick details about the institute and its Medical Assistant Training Course.</p><a class="faq-contact" href="https://wa.me/8801789868416?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Medical%20Assistant%20Training%20Course." target="_blank" rel="noopener">Ask us a question ↗</a></div>
+<div class="faq-list">
+<details class="faq-item"><summary>Which course does the institute offer?</summary><p>The institute offers the Medical Assistant Training Course (MATS).</p></details>
+<details class="faq-item"><summary>What is the programme duration?</summary><p>The course information provided by the institute lists 4 years of study and a 6-month internship.</p></details>
+<details class="faq-item"><summary>Where is the institute located?</summary><p>Government Medical Institute Kazipur is situated in Kazipur, Sirajganj, Bangladesh.</p></details>
+<details class="faq-item"><summary>How can I ask about admission or course details?</summary><p>Contact the institute through its listed Facebook page or WhatsApp/phone number for current information.</p></details>
+</div></div></section>
+<section class="contact" id="contact"><div class="container"><div class="contact-panel reveal"><div><span class="section-tag">Connect with us</span><h2>Start a conversation.</h2><p>Get in touch with Govt. Medical Institute Kazipur.</p></div><div class="contact-actions"><a href="https://www.facebook.com/share/1APiJeyPFZ/" target="_blank" rel="noopener">Facebook ↗</a><a href="https://wa.me/+8801789868416" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+8801789868416">Call us ↗</a><a href="https://www.google.com/maps/search/?api=1&query=Government+Medical+Institute+Kazipur+Sirajganj+Bangladesh" target="_blank" rel="noopener">Find us ↗</a></div></div></div></section>
+</main>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Campus photo viewer" aria-hidden="true"><button class="lightbox-close" aria-label="Close image viewer">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><img alt=""><button class="lightbox-next" aria-label="Next image">›</button><div class="lightbox-caption"></div></div><button class="back-top" aria-label="Back to top">↑</button>
+<footer><div class="container"><div class="footer-main"><div><div class="footer-title">Government Medical Institute Kazipur</div><p>Kazipur, Sirajganj, Bangladesh. Committed to producing skilled and compassionate healthcare professionals to serve the community and the nation.</p></div><div class="socials">
+<a href="https://www.facebook.com/ShihabRahman.056" target="_blank" rel="noopener" aria-label="Developer Facebook">f</a><a href="https://www.instagram.com/shihabrahman.056/" target="_blank" rel="noopener" aria-label="Developer Instagram">ig</a><a href="https://twitter.com/ShihabRahman056" target="_blank" rel="noopener" aria-label="Developer X">𝕏</a><a href="https://t.me/ShihabRahman04" target="_blank" rel="noopener" aria-label="Developer Telegram">tg</a>
+</div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Govt. Medical Institute Kazipur. All rights reserved.</span><span>Developed by <strong>Shihab Rahman</strong> · <a class="admin-access" href="./admin.html">Admin access</a></span></div></div></footer>
 <script>
-let slideIndex = 1;
-let playing = true;
-let slideTimer;
-showSlides(slideIndex);
-
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
-
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
-
-function showSlides(n) {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  let dots = document.getElementsByClassName("dot");
-  if (n > slides.length) {slideIndex = 1}    
-  if (n < 1) {slideIndex = slides.length}
-  for (i = 0; i < slides.length; i++) {
-      slides[i].style.display = "none";  
-  }
-  for (i = 0; i < dots.length; i++) {
-      dots[i].className = dots[i].className.replace(" active", "");
-  }
-  slides[slideIndex-1].style.display = "block";  
-  dots[slideIndex-1].className += " active";
-}
-
-function autoSlide() {
-  plusSlides(1);
-  slideTimer = setTimeout(autoSlide, 3000);
-}
-
-function togglePlay() {
-  let btn = document.querySelector(".playpause");
-  if (playing) {
-    clearTimeout(slideTimer);
-    btn.innerHTML = "▶";
-  } else {
-    autoSlide();
-    btn.innerHTML = "❚❚";
-  }
-  playing = !playing;
-}
-
-autoSlide();
+const menu=document.querySelector('.menu'),nav=document.querySelector('.links');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+const progress=document.querySelector('.reading-progress'),topButton=document.querySelector('.back-top');
+function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?(scrollY/max)*100:0)+'%';topButton.classList.toggle('show',scrollY>500)}
+addEventListener('scroll',updateScroll,{passive:true});updateScroll();topButton.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const gallery=[...document.querySelectorAll('.gallery-item img')],box=document.querySelector('.lightbox'),lightImg=box.querySelector('img'),caption=box.querySelector('.lightbox-caption');let active=0,previousFocus=null;
+function showImage(i){active=(i+gallery.length)%gallery.length;lightImg.src=gallery[active].src;lightImg.alt=gallery[active].alt;caption.textContent=(active+1)+' / '+gallery.length+'  ·  '+gallery[active].alt}
+function openLightbox(i){previousFocus=document.activeElement;showImage(i);box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';box.querySelector('.lightbox-close').focus()}
+function closeLightbox(){box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
+gallery.forEach((img,i)=>{img.closest('.gallery-item').setAttribute('tabindex','0');img.closest('.gallery-item').setAttribute('role','button');img.closest('.gallery-item').setAttribute('aria-label','View '+img.alt);img.closest('.gallery-item').addEventListener('click',()=>openLightbox(i));img.closest('.gallery-item').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(i)}})});
+box.querySelector('.lightbox-close').addEventListener('click',closeLightbox);box.querySelector('.lightbox-prev').addEventListener('click',()=>showImage(active-1));box.querySelector('.lightbox-next').addEventListener('click',()=>showImage(active+1));
+box.addEventListener('click',e=>{if(e.target===box)closeLightbox()});
+addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')showImage(active-1);if(e.key==='ArrowRight')showImage(active+1)});
 </script>
 
-</body>
-</html>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb=createClient('https://ajtwzneownifivayavfm.supabase.co','sb_publishable_s2ttLWt0LiyuKGecvBWtoA_I0QRNqma');
+const target=document.getElementById('publicNoticeList');
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadPublicNotices(){try{const {data,error}=await sb.from('notices').select('id,title,body,category,notice_date,attachment_path,is_pinned').eq('is_published',true).order('is_pinned',{ascending:false}).order('notice_date',{ascending:false}).order('created_at',{ascending:false});if(error)throw error;if(!data?.length){target.innerHTML='<div class="notice-empty"><b>No notices have been published here yet.</b>New verified announcements will appear in this section.</div>';return;}target.innerHTML=data.map(n=>{const pdf=n.attachment_path?sb.storage.from('notice-files').getPublicUrl(n.attachment_path).data.publicUrl:'';return `<article class="public-notice"><h4>${n.is_pinned?'📌 ':''}${safe(n.title)}</h4><p>${safe(n.body||'')}</p><div class="public-notice-meta"><span>${safe(n.category)}</span><span>${safe(n.notice_date||'')}</span></div>${pdf?`<a href="${safe(pdf)}" target="_blank" rel="noopener">View / Download PDF ↗</a>`:''}</article>`;}).join('');}catch(e){target.innerHTML='<div class="notice-empty"><b>Notice Board temporarily unavailable.</b>Please check again later or contact the institute.</div>';console.error('Notice Board:',e);}}
+loadPublicNotices();
+</script>
+</body></html>
